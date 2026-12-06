@@ -34,10 +34,8 @@
     if (!tasa || !c.valor) return;
     var rd = Math.round(c.valor * tasa * 1.05 / 50) * 50;
     var txt = "RD$" + rd.toLocaleString("en-US");
-    document.querySelectorAll("[data-precio-rd]").forEach(function (el) { el.textContent = "≈ " + txt; el.hidden = false; });
-    document.querySelectorAll("[data-nota-precio]").forEach(function (el) {
-      el.textContent = "Pago único. Hotmart lo cobra en pesos al cambio del día: hoy son unos " + txt + ".";
-    });
+    document.querySelectorAll("[data-precio-rd]").forEach(function (el) { el.textContent = "≈ " + txt + " en pesos"; el.hidden = false; });
+    document.querySelectorAll("[data-precio-rd-corto]").forEach(function (el) { el.textContent = "≈ " + txt; });
   }
   try {
     var guardado = JSON.parse(localStorage.getItem("tasaDOP") || "null");

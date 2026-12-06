@@ -183,5 +183,27 @@ footer img { height: 34px; width: auto; margin: 0 auto 8px; }
 .sonido[hidden] { display: none; }
 
 /* precio en pesos y garantía */
-.precio-caja .precio-rd { color: #fff; font: 700 18px/1.2 var(--heavy); margin: 0 0 4px; }
-.garantia { font-size: 13.5px; line-height: 1.4; margin: 12px auto 0; max-width: 420px; opacity: .9; text-align: center; }
+.precio-caja .nombre { font-size: 18px; opacity: .85; }
+.precio-caja .monto { font-size: 52px; margin: 4px 0 8px; }
+.precio-caja .precio-rd {
+  display: inline-block; background: rgba(255,255,255,.12); color: #fff; border-radius: 999px;
+  font: 700 17px/1 var(--heavy); padding: 9px 16px; margin: 0 0 10px;
+}
+.precio-caja .precio-rd[hidden] { display: none; }
+.precio-caja .nota-precio { font-size: 14px; color: #c6d5e0; }
+.precio-caja .incluye-precio { list-style: none; padding: 0; margin: 18px auto 18px; max-width: 280px; text-align: left; }
+.precio-caja .incluye-precio li { padding: 6px 0 6px 28px; position: relative; font-size: 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.precio-caja .incluye-precio li::before { content: "✓"; position: absolute; left: 4px; color: var(--acento); font-weight: 800; }
+.sello-garantia {
+  display: flex; align-items: center; gap: 12px; text-align: left; margin: 18px auto 0; max-width: 300px;
+  background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px;
+}
+.sello-garantia .escudo {
+  flex: none; width: 40px; height: 44px; display: grid; place-items: center; color: var(--noche);
+  font: 800 18px/1 var(--heavy); background: #fff;
+  clip-path: polygon(50% 0, 100% 15%, 100% 55%, 50% 100%, 0 55%, 0 15%);
+}
+.sello-garantia p { margin: 0; font-size: 13px; line-height: 1.35; color: #d7e3ec; }
+.sello-garantia b { display: block; color: #fff; font-size: 15px; }
+.sellos { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--suave); }
+.portada .sellos { color: #d7e3ec; }

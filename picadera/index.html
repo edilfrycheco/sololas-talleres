@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/sololas.css?v=3">
+<link rel="stylesheet" href="../assets/sololas.css?v=4">
 
 <script>
 /* ===================== BLOQUE EDITABLE: PRECIO Y PAGO =====================
@@ -26,7 +26,7 @@ window.CURSO = {
   precio: "US$48",
   precioAntes: "",
   cupon: "",
-  notaPrecio: "Pago único. Hotmart lo cobra en pesos al cambio del día (unos RD$3,100).",
+  notaPrecio: "Pago único · sin mensualidades",
   valor: 48
 };
 </script>
@@ -76,7 +76,7 @@ fbq('track', 'ViewContent', {
     </ul>
 
     <a class="boton" data-pago href="#">Quiero el taller <small>Ir al pago seguro de Hotmart</small></a>
-    <p class="garantia">🛡️ Garantía de 7 días: si el taller no es lo que esperabas, pides tu reembolso en Hotmart.</p>
+    <p class="sellos"><span>🛡️ Garantía de 7 días</span><span>🔒 Pago seguro</span></p>
   </div>
 </section>
 
@@ -156,15 +156,18 @@ fbq('track', 'ViewContent', {
       <p class="monto" data-precio>US$48</p>
       <p class="precio-rd" data-precio-rd hidden></p>
       <p class="nota-precio" data-nota-precio></p>
-      <p class="garantia">🛡️ Garantía de 7 días: si el taller no es lo que esperabas, pides tu reembolso en Hotmart.</p>
-      <ul>
+      <ul class="incluye-precio">
         <li>14 lecciones en video</li>
         <li>Recetario descargable</li>
         <li>100 % online, a tu ritmo</li>
       </ul>
       <a class="boton" data-pago href="#">Inscribirme ahora <small>Pago seguro con Hotmart</small></a>
       <p class="pagos" data-texto-cupon hidden></p>
-      <p class="pagos">Tarjeta de crédito o débito y PayPal (Apple Pay en algunos países).</p>
+      <div class="sello-garantia">
+        <span class="escudo">7</span>
+        <p><b>Garantía de 7 días</b>Si no te gusta, te devuelven tu dinero.</p>
+      </div>
+      <p class="pagos">Tarjeta, PayPal o Apple Pay · Pago seguro con Hotmart</p>
     </div>
   </section>
 
@@ -196,10 +199,10 @@ fbq('track', 'ViewContent', {
 </footer>
 
 <div class="barra-fija">
-  <div class="p"><span data-precio>US$48</span><small>pago único</small></div>
+  <div class="p"><span data-precio>US$48</span><small data-precio-rd-corto>pago único</small></div>
   <a class="boton" data-pago href="#">Inscribirme</a>
 </div>
 
-<script src="../assets/pagina.js?v=4"></script>
+<script src="../assets/pagina.js?v=5"></script>
 </body>
 </html>
