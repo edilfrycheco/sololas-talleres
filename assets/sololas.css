@@ -207,3 +207,5 @@ footer img { height: 34px; width: auto; margin: 0 auto 8px; }
 .sello-garantia b { display: block; color: #fff; font-size: 15px; }
 .sellos { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--suave); }
 .portada .sellos { color: #d7e3ec; }
+.precio-caja.con-descuento .antes { display: block; font: 700 22px/1 var(--heavy); color: #9fb3c2; margin: 6px 0 0; }
+.precio-caja.con-descuento .nota-precio { color: #ffb48a; font-weight: 700; }
