@@ -27,6 +27,27 @@
   document.querySelectorAll("[data-precio-antes]").forEach(function (el) { el.textContent = c.precioAntes || ""; });
   document.querySelectorAll("[data-nota-precio]").forEach(function (el) { el.textContent = c.notaPrecio || ""; });
   document.querySelectorAll(".precio-caja").forEach(function (el) { el.classList.toggle("con-descuento", conDescuento); });
+  // Precio en pesos al cambio del día. Hotmart cobra un poco por encima del cambio
+  // de mercado (≈ +5 %), así que se suma eso y se redondea a 50 para no prometer menos.
+  // Si no se puede leer el cambio, se queda el texto fijo de notaPrecio.
+  function ponerPesos(tasa) {
+    if (!tasa || !c.valor) return;
+    var rd = Math.round(c.valor * tasa * 1.05 / 50) * 50;
+    var txt = "RD$" + rd.toLocaleString("en-US");
+    document.querySelectorAll("[data-precio-rd]").forEach(function (el) { el.textContent = "≈ " + txt; el.hidden = false; });
+    document.querySelectorAll("[data-nota-precio]").forEach(function (el) {
+      el.textContent = "Pago único. Hotmart lo cobra en pesos al cambio del día: hoy son unos " + txt + ".";
+    });
+  }
+  try {
+    var guardado = JSON.parse(localStorage.getItem("tasaDOP") || "null");
+    if (guardado && Date.now() - guardado.t < 6 * 3600e3) ponerPesos(guardado.v);
+    else fetch("https://open.er-api.com/v6/latest/USD").then(function (r) { return r.json(); }).then(function (d) {
+      var v = d && d.rates && d.rates.DOP;
+      if (v) { localStorage.setItem("tasaDOP", JSON.stringify({ v: v, t: Date.now() })); ponerPesos(v); }
+    }).catch(function () {});
+  } catch (e) {}
+
   document.querySelectorAll("[data-texto-cupon]").forEach(function (el) {
     el.hidden = !c.cupon;
     el.textContent = c.cupon ? "El código " + c.cupon + " ya viene escrito en la página de pago: solo toca «Aplicar»." : "";

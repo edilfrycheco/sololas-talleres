@@ -181,3 +181,7 @@ footer img { height: 34px; width: auto; margin: 0 auto 8px; }
   h1 { font-size: 42px; }
 }
 .sonido[hidden] { display: none; }
+
+/* precio en pesos y garantía */
+.precio-caja .precio-rd { color: #fff; font: 700 18px/1.2 var(--heavy); margin: 0 0 4px; }
+.garantia { font-size: 13.5px; line-height: 1.4; margin: 12px auto 0; max-width: 420px; opacity: .9; text-align: center; }
