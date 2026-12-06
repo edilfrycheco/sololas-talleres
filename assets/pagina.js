@@ -10,8 +10,14 @@
 
   document.querySelectorAll("[data-pago]").forEach(function (a) {
     a.href = url;
-    a.addEventListener("click", function () {
-      if (window.fbq) fbq("trackCustom", "ClicPago", { content_name: c.nombre, sck: c.sck });
+    a.addEventListener("click", function (e) {
+      if (!window.fbq) return;
+      fbq("trackCustom", "ClicPago", { content_name: c.nombre, sck: c.sck });
+      // Si se abre en otra pestaña (Ctrl/Cmd/clic medio), no hace falta esperar.
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      // Espera un momento para que el aviso a Meta salga antes de ir a Hotmart.
+      e.preventDefault();
+      setTimeout(function () { window.location.href = url; }, 300);
     });
   });
 
